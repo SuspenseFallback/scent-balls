@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 :root {
   /* ==========================================================
      BRAND PALETTE: CHANGE HERE
@@ -45,7 +46,7 @@
 
   /* Type — swap a family in one line */
   --font-display: 'Anton', 'Impact', 'Arial Narrow Bold', sans-serif;
-  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', 'Inter', cursive;
   --display-tracking: 0.02em;
   --fs-h1: clamp(3rem, 1.9rem + 5.2vw, 5.5rem);
   --fs-h2: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);

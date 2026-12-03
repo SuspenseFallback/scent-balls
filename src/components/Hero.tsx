@@ -1,12 +1,9 @@
 import { copy } from '../content/copy';
-import { designs, readyDesigns } from '../content/designs';
 import { Fragment, type CSSProperties } from 'react';
-import { ballIcon } from '../lib/ballIcons';
-import { BallArt } from './BallArt';
+import favicon from '../assets/brand/favicon.svg';
 import { StripeBand } from './StripeBand';
 
 export function Hero() {
-  const star = readyDesigns()[0] ?? designs[0];
   return (
     <section className="hero" id="hero" aria-labelledby="hero-title">
       <StripeBand variant="hero" className="hero__stripes" />
@@ -36,10 +33,10 @@ export function Hero() {
         <div className="hero__stage">
           <div className="hero__halo" aria-hidden="true" />
           <div className="hero__drop">
-          <div className="hanger" style={{ '--loop': star.photo ? 0 : (ballIcon(star.id)?.loop ?? 0) } as CSSProperties}>
-            <div className="hanger__string" aria-hidden="true" />
-            <BallArt design={star} loading="eager" />
-          </div>
+            <div className="hanger">
+              <div className="hanger__string" aria-hidden="true" />
+              <img src={favicon} alt="Scent ball illustration" width="113" height="113" fetchPriority="high" />
+            </div>
           </div>
         </div>
       </div>

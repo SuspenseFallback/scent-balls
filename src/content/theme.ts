@@ -9,7 +9,7 @@ export const logoOrder: Accent[] = ['purple', 'coral', 'orange', 'sky'];
  * Section accents (eyebrow, icons, step numbers, chips, tinted backgrounds).
  * The sections below take colours from accentRotation in turn, in page order.
  * Reorder either list to change which section gets which colour.
- * "Meet the crew" is not listed: it always uses the selected design's colour.
+ * "Meet the fellows" is not listed: it always uses the selected design's colour.
  */
 export const accentRotation: Accent[] = ['coral', 'orange', 'sky', 'purple'];
 export const accentedSections = ['problem', 'how', 'different', 'madeBetter', 'faq', 'order'] as const;

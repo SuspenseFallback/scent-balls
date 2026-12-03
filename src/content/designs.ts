@@ -1,6 +1,6 @@
 import type { Design } from './types';
 
-// The crew. Colours were sampled from the icons in src/assets/balls; any hex works.
+// The fellows. Colours were sampled from the icons in src/assets/balls; any hex works.
 // Icons: src/assets/balls/cutout/<id>.webp (see scripts/ball-icons.mjs).
 // status: 'ready' = orderable, 'coming-soon' = shown with a chip, 'ultra-rare' = teaser only.
 export const designs: Design[] = [

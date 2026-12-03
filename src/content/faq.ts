@@ -7,8 +7,8 @@ export const faq: FaqItem[] = [
     id: 'add-scent',
     q: 'How do I add scent?',
     a: [
-      'Unscrew the ball and take out the lava stone. Spray it once or twice with your cologne, perfume or deodorant spray, away from any flame.',
-      'Let the stone dry for a minute, put it back and screw the halves together.',
+      'unscrews the ball and take out the lava stone. Spray it once or twice with your cologne, perfume or deodorant spray, away from any flame.',
+      'Let the stone dry for a minute, put it back and sfellows the halves together.',
     ],
   },
   {
@@ -16,23 +16,23 @@ export const faq: FaqItem[] = [
     q: 'How long does it last?',
     a: [
       'It depends on your fragrance, how much you spray and where you keep the ball.',
-      'Whenever you notice the scent fading, give the stone a fresh spritz and it’s good to go again. Every few months, recharge the charcoal in the sun, and the whole ball keeps going.',
+      'Whenever you notice the scent fading, give the stone a fresh spritz and it’s good to go again. When you feel the ball\'s deodorising effect weakening, recharge the carbon in the sun, and simply keep using it.',
     ],
   },
   {
     id: 'fragrances',
     q: 'Which fragrances work?',
     a: [
-      'Most spray colognes, perfumes, body sprays and deodorant sprays. A spritz or two is plenty.',
-      'Let the stone dry before closing so the charcoal stays dry.',
+      'Ideally deodorant sprays and/or perfumes. Start with one or two spritzes; adjust if needed.',
+      'Allow the stone to air-dry completely before closing WellO. This helps prevent excess moisture from reaching the activated carbon.',
     ],
   },
   {
     id: 'replace',
-    q: 'Will I ever need to replace the charcoal or stone?',
+    q: 'Will I ever need to replace the carbon or stone?',
     a: [
-      'No. Wello is 100% reusable. Respray the lava stone whenever the scent fades.',
-      'For the charcoal: every few months, lift out the divider, take out the charcoal sachet and leave it in the sun to dry. That recharges it. Only the sachet goes in the sun, so keep the ball itself in the shade.',
+      'No. Wello is reusable. Respray the lava stone whenever the scent fades.',
+      'For the carbon: when you feel the deodorising effect weakening, lift out the divider, take out the carbon sachet and leave it in the sun to dry. That recharges it. Only the sachet goes in the sun, so keep the ball itself in the shade.',
     ],
   },
   {
@@ -45,21 +45,21 @@ export const faq: FaqItem[] = [
     id: 'inside',
     q: 'What’s inside?',
     a: [
-      'One half holds a sachet of activated charcoal, which helps absorb odour. The other half holds a piece of porous lava stone that carries your scent.',
-      'A removable divider with small holes sits between them so they don’t touch. Lift it out when it’s time to recharge the charcoal.',
+      'One half holds a sachet of activated carbon, which helps absorb odour. The other half holds a piece of porous lava stone that carries your scent.',
+      'A removable divider with small holes sits between them so they don’t touch. Lift it out when it’s time to recharge the carbon.',
     ],
   },
   {
     id: 'material',
     q: 'What’s it made of?',
     a: [
-      `The shell is 3D-printed from ${site.shellMaterial}. Inside: activated charcoal and natural volcanic lava stone. Every part is reusable.`,
+      `The shell is 3D-printed from ${site.shellMaterial}. It contains a sachet of activated carbon to deodorise smells, and a natural volcanic lava stone to spray deodorant/perfume on to give your belongings a pleasant fragrance.`,
     ],
   },
   {
     id: 'hang',
     q: 'Can I hang it?',
-    a: ['Yes. Every ball has a loop at the top, so you can hang it in a wardrobe or a locker, or clip it to a bag.'],
+    a: ['Yes. Every ball has a loop at the top, so you can hang it in a wardrobe or a locker, or clip it to a bag. It also comes with a small carabiner clip for convenience.'],
   },
   {
     id: 'ordering',
@@ -70,24 +70,11 @@ export const faq: FaqItem[] = [
     ],
   },
   {
-    id: 'gift',
-    q: 'Is it a good gift?',
-    a: ['We think so. Every ball comes in a blind box, so neither of you knows which character is inside until it’s opened.'],
-  },
-  {
     id: 'blind-box',
     q: 'Can I choose which character I get?',
     a: [
-      'Not right now. Every Wello comes in a blind box, so each one is a surprise: Snoozie, Clem, Mr. Move, Bubbles, Bloom, or, if you’re lucky, the ultra rare one.',
+      'No: every Wello comes in a blind box, so each one is a surprise: Snoozie, Clem, Mr. Move, Bubbles, Bloom, or, if you’re lucky, the ultra rare one.',
       'You might get a double. That’s half the fun: swap with a friend.',
     ],
-  },
-  {
-    id: 'themes',
-    q: 'Do the themes mean it helps with my sleep or mental health?',
-    a: [
-      'No. Snoozie, Clem, Mr. Move, Bubbles and Bloom are characters, and their themes are just for fun. It’s a scent ball for your shoes and bags, not a health product.',
-      'If you’re having a hard time, please talk to someone you trust or a professional.',
-    ],
-  },
+  }
 ];

@@ -1,28 +1,31 @@
 import type { DesignId, Review, WeatherIconName } from './types';
 
 export const safetyLines = [
-  'Not a toy. Keep away from young children and pets.',
-  "Don't spray fragrance onto skin, eyes or food with the ball.",
-  'Spray away from flame and let the stone dry before closing.',
-  'Keep the ball out of hot cars and direct sun (only the charcoal sachet goes in the sun, to recharge).',
+  "Keep out of reach of young children and pets.",
+  "Do not swallow or ingest the product.",
+  "Avoid direct contact with eyes, mouth and sensitive skin.",
+  "Do not crush or puncture the ball.",
+  "Do not expose to extreme heats.",
+  "Do not tear open the activated carbon pouches",
+  'Keep the ball out of hot cars and direct sun (only the carbon sachet goes in the sun, to recharge).',
 ];
 
 export const copy = {
   nav: [
     { href: '#how', label: 'How it works' },
-    { href: '#crew', label: 'The crew' },
+    { href: '#fellows', label: 'The fellows' },
     { href: '#faq', label: 'FAQ' },
     { href: '#order', label: 'Order' },
   ],
   hero: {
     // Shown uppercase in Anton. Keep it short: long display headlines get hard to read.
-    headlineOptions: ['Say Wello to freshness.', 'Say Wello to a fresher gym bag.', 'Meet the crew that keeps things fresh.'],
-    headline: 'Say Wello to freshness.',
+    headlineOptions: ['Say Wello to freshness.', 'Say Wello to a fresher gym bag.', 'Meet the fellows that keeps things fresh.'],
+    headline: 'Collect a fresher life.',
     subhead:
-      'A 100% reusable scent ball with activated charcoal that helps absorb odour and a natural lava stone that diffuses your scent. Customise it with your own cologne or perfume, then simply drop it in your shoes, gym bag or locker!',
+      'A deodorising scent ball that is customisable with your own cologne, which helps freshen up personal belonging or sports equipment.',
     // Small line above the headline.
     badge: 'Blind box · 5 characters to collect',
-    primaryCta: 'Reserve a blind box',
+    primaryCta: 'Contact us',
     secondaryCta: 'See how it works',
   },
   problem: {
@@ -41,28 +44,28 @@ export const copy = {
       {
         id: 'spray' as const,
         title: 'Spray the stone',
-        body: 'Unscrew the ball, take out the lava stone and give it 1–2 sprays of your favourite cologne or deodorant. Let it dry for a minute.',
+        body: 'Open it up! Separate your WellO Ball to reveal the lava stone. Add your chosen scent by applying 2-3 sprays of your perfume directly to the stone (avoid the plastic).',
       },
       {
         id: 'close' as const,
         title: 'Close it up',
-        body: 'Pop the stone back in and twist the halves together. A removable divider keeps the stone and the charcoal apart.',
+        body: 'Pop the stone back in. A removable divider keeps the stone and the carbon apart. Close it up and secure both halves of your WellO Ball.',
       },
       {
         id: 'place' as const,
         title: 'Drop it in or hang it',
-        body: 'Shoes, bags, lockers, wardrobes, or hang it by its loop. It’s designed for airflow: air comes in the side holes, past the charcoal and your scented stone, and out the top.',
+        body: 'Take WellO everywhere! Place it in your bag, shoes, locker and more. Enjoy a fresher smelling space! (Be sure not to place it wedged against other objects to maximise airflow)',
       },
       {
         id: 'refresh' as const,
         title: 'Fading? Spray again',
-        body: 'When the scent starts to fade, give the stone a fresh spritz and it’s back to full strength. Same scent or a new one: it’s up to you.',
+        body: 'After the carbon has lost deodorising effect (around once a month), remove the carbon from the WellO Ball and place it in direct sunlight for a few hours to release trapped odours and moisture. Respray the lava stone every 2-5 days.',
       },
     ],
     loopNote: 'Then back to step 1. One ball, refreshed as often as you like.',
     care: {
-      title: 'Every few months: recharge the charcoal',
-      body: 'The divider lifts out. Take out the charcoal sachet and leave it in the sun to dry, and it’s recharged and ready to go again. Just the sachet: keep the ball itself out of direct sun.',
+      title: 'Every few months: recharge the carbon',
+      body: 'The divider lifts out. Take out the carbon sachet and leave it in the sun to dry, and it’s recharged and ready to go again. Just the sachet: keep the ball itself out of direct sun.',
     },
     diagramCaption: 'Illustrative diagram',
     video: {
@@ -75,10 +78,10 @@ export const copy = {
     eyebrow: 'Why it’s different',
     title: 'Keep the ball. Change the scent whenever.',
     usps: [
-      { title: '100% reusable', body: 'Respray the stone when the scent fades, and recharge the charcoal in the sun every few months. No disposable parts, and no more sachets in the bin.' },
+      { title: '100% reusable', body: 'Respray the stone when the scent fades, and recharge the carbon in the sun every few months. No disposable parts, and no more sachets in the bin.' },
       {
         title: 'Activated carbon + signature scent',
-        body: 'Activated charcoal helps absorb odour, while natural lava stone carries the fragrance you already love.',
+        body: 'Activated carbon helps absorb odour, while natural lava stone carries the fragrance you already love.',
       },
       { title: 'A surprise in every box', body: 'Every Wello comes in a blind box. Five characters to collect, doubles to swap with friends, and an ultra rare to hunt for.' },
     ],
@@ -87,20 +90,20 @@ export const copy = {
     rows: [
       { label: 'Your signature scent', values: [true, false, false] },
       { label: '100% reusable', values: [true, false, false] },
-      { label: 'Charcoal you recharge in the sun', values: [true, false, false] },
+      { label: 'carbon you recharge in the sun', values: [true, false, false] },
       { label: 'Pocket-sized for shoes and bags', values: [true, true, false] },
-      { label: 'Charcoal to help absorb odour', values: [true, 'Some', false] },
+      { label: 'carbon to help absorb odour', values: [true, 'Some', false] },
     ] as { label: string; values: (boolean | string)[] }[],
   },
-  crew: {
-    eyebrow: 'Meet the crew',
+  fellows: {
+    eyebrow: 'Meet the fellows',
     title: 'Which one will you get?',
     body: 'Every Wello comes in a blind box with one of five characters inside, picked at random. Collect them all, swap your doubles, and if you’re lucky, find the ultra rare one.',
     pouch: 'Getting one for someone? A blind box makes the gift a surprise for both of you.',
     pickerLabel: 'Choose a design',
     whoLabel: 'Who it’s for',
     comingSoon: 'Coming soon',
-    orderCta: 'Reserve a blind box',
+    orderCta: 'Contact us',
   },
   useCases: {
     eyebrow: 'Where it goes',
@@ -119,8 +122,8 @@ export const copy = {
   madeBetter: {
     eyebrow: 'Made to last',
     facts: [
-      { title: '100% reusable', body: () => 'The ball, the stone and the charcoal are all made to be used again and again. No disposable parts.' },
-      { title: 'Recharged by the sun', body: () => 'Every few months, set the charcoal sachet out in the sun to dry. That recharges it, so there’s nothing to buy again.' },
+      { title: '100% reusable', body: () => 'The ball, the stone and the carbon are all made to be used again and again. No disposable parts.' },
+      { title: 'Recharged by the sun', body: () => 'Every few months, set the carbon sachet out in the sun to dry. That recharges it, so there’s nothing to buy again.' },
       { title: 'Natural volcanic stone', body: () => 'Every ball carries a piece of natural lava stone, porous enough to soak up your fragrance spray after spray.' },
     ],
     stillWorkingOn: null as string | null, // e.g. 'Plastic-free packaging for refills.'
@@ -137,8 +140,8 @@ export const copy = {
   faq: { eyebrow: 'FAQ', title: 'Questions, answered.' },
   order: {
     eyebrow: 'Order',
-    title: 'Reserve a blind box',
-    body: 'Be first in line for our first batch. Every ball is one of five characters, picked at random: it’s a blind box, so no choosing! Pick a single box or a 2-pack pouch, send your order, and we’ll get back to you about it by email.',
+    title: 'Contact us',
+    body: 'Got any questions about the product, or want to order a few blind boxes? Fill in the form below and we’ll get back to you as soon as we can.',
     boxesLabel: 'Boxes',
     couldBe: 'Every ball could be any of these, or the ultra rare one:',
     nameLabel: 'Your name',
@@ -159,7 +162,7 @@ export const copy = {
     buyNow: 'Buy now',
     pouchDesignsLabel: 'Designs in each pouch',
     storesNothing: 'We only use your details to arrange this order.',
-    followUs: 'Follow the crew',
+    followUs: 'Follow the fellows',
     paymentLabel: 'Payment',
     singleSuffix: 'each',
     pouchesLabel: 'Pouches',
@@ -184,7 +187,7 @@ export const copy = {
     madeIn: 'Designed in Singapore',
   },
   header: { menu: 'Menu', mainNav: 'Main' },
-  stickyCta: 'Reserve a blind box',
+  stickyCta: 'Contact us',
   privacy: {
     back: '← Back to site',
     title: 'Privacy',

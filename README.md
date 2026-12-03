@@ -31,7 +31,7 @@ Every placeholder is marked `TODO(content)`. Run `npm run check:content` to see 
 
 ### Making a design orderable
 
-In `designs.ts`, change a design's `status` from `'coming-soon'` to `'ready'`. It then gets an order button in "Meet the crew", a quantity row in the order form, and appears in the 3-pack design pickers. While a design is coming soon it shows a "Coming soon" chip and can't be ordered. The ultra rare entry (`status: 'ultra-rare'`) is a teaser: it appears in the crew with a hidden silhouette and can never be ordered. When it's ready to reveal, give it a real name, details and icon, and set its status.
+In `designs.ts`, change a design's `status` from `'coming-soon'` to `'ready'`. It then gets an order button in "Meet the fellows", a quantity row in the order form, and appears in the 3-pack design pickers. While a design is coming soon it shows a "Coming soon" chip and can't be ordered. The ultra rare entry (`status: 'ultra-rare'`) is a teaser: it appears in the fellows with a hidden silhouette and can never be ordered. When it's ready to reveal, give it a real name, details and icon, and set its status.
 
 ### Blind boxes
 
@@ -48,7 +48,7 @@ The source art is the SVGs in `src/assets/balls/` (`snoozie.svg`, `clem.svg`, `m
 - makes the loop's opening see-through so the section colour shows through it,
 - puts every icon on the same canvas size, centred on its loop and aligned at the bottom. The source art is drawn at one scale, so every ball shows at the same size wherever icons share a box (Snoozie's Z's and Mr. Move's tall handle just use the spare room), and each hangs straight from the hero string.
 
-The site only uses the web copies: hero, scrolling band, "Make it yours", crew picker, where-it-goes placeholders, order form and footer. To replace an icon, overwrite its SVG and run the script. To add one, add it to `ICONS` in `scripts/ball-icons.mjs`. If new art uses another font, add that font to `FONTS` there.
+The site only uses the web copies: hero, scrolling band, "Make it yours", fellows picker, where-it-goes placeholders, order form and footer. To replace an icon, overwrite its SVG and run the script. To add one, add it to `ICONS` in `scripts/ball-icons.mjs`. If new art uses another font, add that font to `FONTS` there.
 
 A `photo` on a design takes priority over its icon.
 
@@ -74,7 +74,7 @@ After changing any colour, run `npm run check:contrast`. It reads `tokens.css` a
 
 ### Section accents (`src/content/theme.ts`)
 
-Sections rotate through the logo colours for their eyebrow, icons, step numbers, chips and tinted backgrounds. `accentRotation` is the colour order and `accentedSections` is the list of sections, in page order, that take colours from it. Reorder either array to change which section gets which colour. "Meet the crew" always uses the selected design's colour. In CSS, a section's colours are `--accent`, `--accent-deep` and `--accent-tint`.
+Sections rotate through the logo colours for their eyebrow, icons, step numbers, chips and tinted backgrounds. `accentRotation` is the colour order and `accentedSections` is the list of sections, in page order, that take colours from it. Reorder either array to change which section gets which colour. "Meet the fellows" always uses the selected design's colour. In CSS, a section's colours are `--accent`, `--accent-deep` and `--accent-tint`.
 
 ### Logo
 
@@ -193,7 +193,7 @@ Vercel Web Analytics is added once, in `src/mount.tsx`, so it covers every page.
 ## Copy rules (keep these when editing)
 
 - Say "helps absorb" and "designed for airflow". Never "eliminates", "kills germs", "non-toxic", "biodegradable", "compostable", an unqualified "eco-friendly", or "pushes out air".
-- Reusability is a headline message, sustainability supports it. Facts only: Wello is 100% reusable (respray the stone; recharge the charcoal sachet in the sun every few months; no disposable parts), with natural volcanic lava stone. Don't add unqualified "eco-friendly", "sustainable" or waste comparisons without evidence. The shell is PETG (`shellMaterial` in `site.ts`). No claims about where the charcoal comes from.
+- Reusability is a headline message, sustainability supports it. Facts only: Wello is 100% reusable (respray the stone; recharge the carbon sachet in the sun every few months; no disposable parts), with natural volcanic lava stone. Don't add unqualified "eco-friendly", "sustainable" or waste comparisons without evidence. The shell is PETG (`shellMaterial` in `site.ts`). No claims about where the carbon comes from.
 - No durations ("lasts a week") or comparisons ("better than…") until `testResult` is set.
 - Never invent reviews or names. "Made/Designed in Singapore" only with the flag on.
 - Keep the safety lines in the FAQ and footer (`safetyLines` in `copy.ts`).

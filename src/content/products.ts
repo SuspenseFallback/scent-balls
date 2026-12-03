@@ -8,7 +8,7 @@ export const products: Product[] = [
     id: 'blind-box',
     type: 'blind-box',
     name: 'Blind box',
-    description: 'One sealed box with a surprise Wello character inside. Every ball has activated charcoal and natural lava stone.',
+    description: 'One sealed box with a surprise Wello character inside. Every ball has activated carbon and natural lava stone.',
     priceSGD: 7,
     designIds: allDesigns,
     itemsPerPack: 1,
@@ -29,7 +29,7 @@ export const products: Product[] = [
   //   id: 'single',
   //   type: 'ball',
   //   name: 'Single ball',
-  //   description: 'One Wello scent ball, with activated charcoal and natural lava stone inside.',
+  //   description: 'One Wello scent ball, with activated carbon and natural lava stone inside.',
   //   priceSGD: 7,
   //   designIds: allDesigns,
   //   itemsPerPack: 1,
@@ -43,13 +43,13 @@ export const products: Product[] = [
   //   designIds: allDesigns,
   //   itemsPerPack: 2,
   // },
-  // Refill packs. Not needed for normal use (the stone is resprayed and the charcoal is
+  // Refill packs. Not needed for normal use (the stone is resprayed and the carbon is
   // recharged in the sun); kept in case you ever sell spares. Uncomment to sell.
   // {
-  //   id: 'refill-charcoal',
+  //   id: 'refill-carbon',
   //   type: 'refill',
-  //   name: 'Charcoal refill',
-  //   description: 'Fresh activated charcoal for one ball.',
+  //   name: 'carbon refill',
+  //   description: 'Fresh activated carbon for one ball.',
   //   priceSGD: 4,
   //   designIds: [],
   //   itemsPerPack: 1,

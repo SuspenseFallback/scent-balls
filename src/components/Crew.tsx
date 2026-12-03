@@ -7,7 +7,7 @@ import { SectionHead } from './SectionHead';
 const HASH = /^#design=([a-z0-9-]+)$/;
 const defaultId = (readyDesigns()[0] ?? designs[0]).id;
 
-export function Crew() {
+export function fellows() {
   const [id, setId] = useState<string>(defaultId);
   const groupRef = useRef<HTMLDivElement>(null);
   const cur = getDesign(id) ?? designs[0];
@@ -21,7 +21,7 @@ export function Crew() {
         // Instant and on a timer (not smooth, not requestAnimationFrame): both need rendered frames,
         // so in a tab that loads in the background the link would otherwise stay at the top.
         const go = () =>
-          setTimeout(() => document.getElementById('crew')?.scrollIntoView({ behavior: 'instant', block: 'start' }), 0);
+          setTimeout(() => document.getElementById('fellows')?.scrollIntoView({ behavior: 'instant', block: 'start' }), 0);
         // Wait for load, or the browser's own fragment handling can reset the scroll.
         if (document.readyState === 'complete') go();
         else window.addEventListener('load', go, { once: true });
@@ -55,26 +55,26 @@ export function Crew() {
 
   return (
     <section
-      className="section crew"
-      id="crew"
-      aria-labelledby="crew-title"
+      className="section fellows"
+      id="fellows"
+      aria-labelledby="fellows-title"
       style={{ '--design': cur.color } as CSSProperties}
     >
       <div className="container">
-        <SectionHead id="crew-title" eyebrow={copy.crew.eyebrow} title={copy.crew.title}>
-          <p>{copy.crew.body}</p>
+        <SectionHead id="fellows-title" eyebrow={copy.fellows.eyebrow} title={copy.fellows.title}>
+          <p>{copy.fellows.body}</p>
         </SectionHead>
-        <div className="crew__grid">
-          <div className="crew__stage">
-            <div className="crew__ball">
+        <div className="fellows__grid">
+          <div className="fellows__stage">
+            <div className="fellows__ball">
               <BallArt key={cur.id} design={cur} loading="eager" />
             </div>
           </div>
-          <div className="crew__info">
+          <div className="fellows__info">
             <div
               ref={groupRef}
               role="radiogroup"
-              aria-label={copy.crew.pickerLabel}
+              aria-label={copy.fellows.pickerLabel}
               className="swatches"
               onKeyDown={onKey}
             >
@@ -99,24 +99,24 @@ export function Crew() {
                 );
               })}
             </div>
-            <div aria-live="polite" className="crew__live">
-              <div className="crew__name">
-                <h3 className="crew__title">{cur.name}</h3>
+            <div aria-live="polite" className="fellows__live">
+              <div className="fellows__name">
+                <h3 className="fellows__title">{cur.name}</h3>
                 <span className="chip chip--plain">{cur.theme}</span>
-                {cur.status === 'coming-soon' && <span className="chip chip--soon">{copy.crew.comingSoon}</span>}
+                {cur.status === 'coming-soon' && <span className="chip chip--soon">{copy.fellows.comingSoon}</span>}
               </div>
-              <p className="lead crew__tagline">{cur.tagline}</p>
+              <p className="lead fellows__tagline">{cur.tagline}</p>
             </div>
-            <dl className="crew__who">
-              <dt>{copy.crew.whoLabel}</dt>
+            <dl className="fellows__who">
+              <dt>{copy.fellows.whoLabel}</dt>
               <dd>{cur.whoItsFor}</dd>
             </dl>
             <div>
               <a href="#order" className="btn btn--primary">
-                {copy.crew.orderCta}
+                {copy.fellows.orderCta}
               </a>
             </div>
-            <p className="crew__pouch">{copy.crew.pouch}</p>
+            <p className="fellows__pouch">{copy.fellows.pouch}</p>
           </div>
         </div>
       </div>

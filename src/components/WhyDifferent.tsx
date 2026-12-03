@@ -1,7 +1,6 @@
 import { copy } from '../content/copy';
 import { site } from '../content/site';
 import { accentFor } from '../content/theme';
-import { CrewRow } from './CrewRow';
 import { Reveal } from './Reveal';
 import { SectionHead } from './SectionHead';
 
@@ -35,7 +34,7 @@ export function WhyDifferent() {
               </span>
               <h3>{u.title}</h3>
               <p className="muted">{u.body}</p>
-              {u.title === 'Make it yours' && <CrewRow className="usp__crew" />}
+              {u.title === 'Make it yours' && <fellowsRow className="usp__fellows" />}
             </Reveal>
           ))}
         </div>
