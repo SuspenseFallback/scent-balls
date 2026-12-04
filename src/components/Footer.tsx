@@ -3,6 +3,7 @@ import { site } from '../content/site';
 import { Logo } from './Logo';
 import { StripeBand } from './StripeBand';
 import { WelloBall } from './WelloBall';
+import { CrewRow } from './CrewRow';
 
 export function Footer({ home = '#top', privacy = 'privacy.html' }: { home?: string; privacy?: string }) {
   const f = copy.footer;
@@ -21,7 +22,7 @@ export function Footer({ home = '#top', privacy = 'privacy.html' }: { home?: str
             </p>
             <p className="footer__small">{f.signOffBody}</p>
           </div>
-          <fellowsRow />
+          <CrewRow />
           <ul className="footer__links">
             <li>
               <a target="_blank" href={site.instagramUrl} rel="noopener noreferrer">

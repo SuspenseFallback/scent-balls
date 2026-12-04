@@ -35,7 +35,7 @@ export function Hero() {
           <div className="hero__drop">
             <div className="hanger">
               <div className="hanger__string" aria-hidden="true" />
-              <img src={favicon} alt="Scent ball illustration" width="113" height="113" fetchPriority="high" />
+              <img src={favicon} alt="Scent ball illustration" width="113" height="113" />
             </div>
           </div>
         </div>

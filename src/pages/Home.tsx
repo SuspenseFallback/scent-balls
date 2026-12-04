@@ -12,6 +12,7 @@ import { StickyBar } from '../components/StickyBar';
 import { StripeBand } from '../components/StripeBand';
 import { UseCases } from '../components/UseCases';
 import { WhyDifferent } from '../components/WhyDifferent';
+import { Crew } from '../components/Crew';
 
 export function Home() {
   return (
@@ -28,7 +29,7 @@ export function Home() {
         <HowItWorks />
         <WhyDifferent />
         <StripeBand flip />
-        <fellows />
+        <Crew />
         <UseCases />
         <MadeBetter />
         <Proof />

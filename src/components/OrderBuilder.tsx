@@ -17,6 +17,7 @@ import {
     type ValidationError,
 } from '../lib/orders';
 import { BallArt } from './BallArt';
+import { CrewRow } from './CrewRow';
 
 function Stepper({ label, value, onStep }: { label: string; value: number; onStep: (delta: 1 | -1) => void }) {
   return (
@@ -181,7 +182,7 @@ export function OrderBuilder() {
                   {lastBlind && (
                     <div className="blindbox__odds">
                       <p className="note">{o.couldBe}</p>
-                      <fellowsRow />
+                      <CrewRow />
                     </div>
                   )}
                 </fieldset>

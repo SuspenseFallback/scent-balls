@@ -7,7 +7,7 @@ import { SectionHead } from './SectionHead';
 const HASH = /^#design=([a-z0-9-]+)$/;
 const defaultId = (readyDesigns()[0] ?? designs[0]).id;
 
-export function fellows() {
+export function Crew() {
   const [id, setId] = useState<string>(defaultId);
   const groupRef = useRef<HTMLDivElement>(null);
   const cur = getDesign(id) ?? designs[0];
