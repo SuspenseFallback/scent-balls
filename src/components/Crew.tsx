@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { copy } from '../content/copy';
 import { designs, getDesign, readyDesigns } from '../content/designs';
+import { partnerFor } from '../content/partners';
 import { BallArt } from './BallArt';
 import { SectionHead } from './SectionHead';
 
@@ -11,6 +12,7 @@ export function Crew() {
   const [id, setId] = useState<string>(defaultId);
   const groupRef = useRef<HTMLDivElement>(null);
   const cur = getDesign(id) ?? designs[0];
+  const partner = partnerFor(cur.id);
 
   // Restore a shared link like /#design=move (client only, so the prerendered HTML matches).
   useEffect(() => {
@@ -110,6 +112,16 @@ export function Crew() {
             <dl className="fellows__who">
               <dt>{copy.fellows.whoLabel}</dt>
               <dd>{cur.whoItsFor}</dd>
+              {partner && (
+                <>
+                  <dt className="fellows__partner">{copy.fellows.partnerLabel}</dt>
+                  <dd>
+                    <a href={partner.url} target="_blank" rel="noopener noreferrer">
+                      {partner.name}
+                    </a>
+                  </dd>
+                </>
+              )}
             </dl>
             <div>
               <a href="#order" className="btn btn--primary">

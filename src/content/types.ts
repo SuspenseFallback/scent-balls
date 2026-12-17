@@ -19,6 +19,16 @@ export interface Design {
   photo?: string;
 }
 
+export interface Partner {
+  /** Spelled the way the business writes it. */
+  name: string;
+  url: string;
+  /** The character this partner is paired with. */
+  designId: DesignId;
+  /** width/height are the file's own pixels; background is the tile colour behind it (default white). */
+  logo: { src: string; width: number; height: number; background?: string };
+}
+
 /** blind-box = one random character per box; ball = a chosen character; pouch-set = chosen characters in a pouch. */
 export type ProductType = 'blind-box' | 'ball' | 'pouch-set' | 'refill';
 

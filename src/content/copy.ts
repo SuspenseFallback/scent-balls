@@ -103,6 +103,7 @@ export const copy = {
     pouch: 'Getting one for someone? A blind box makes the gift a surprise for both of you.',
     pickerLabel: 'Choose a design',
     whoLabel: 'Who it’s for',
+    partnerLabel: 'Partnered with',
     comingSoon: 'Coming soon',
     orderCta: 'Contact us',
   },
@@ -145,6 +146,9 @@ export const copy = {
       { title: 'Our mission', body: 'Great scents, healthier habits and a lasting impact on the community.' },
       { title: 'Our vision', body: 'To build a healthier, happier and more sustainable world, one small positive change at a time.' },
     ],
+    // The partners themselves are in partners.ts.
+    partnersTitle: 'Our partners',
+    pairedWith: (character: string) => `Paired with ${character}`,
   },
   faq: { eyebrow: 'FAQ', title: 'Questions, answered.' },
   order: {
