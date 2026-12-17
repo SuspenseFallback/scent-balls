@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { copy } from '../content/copy';
+import { useCart } from '../lib/cart';
 import { Logo } from './Logo';
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const { count, placed, setView } = useCart();
   const burgerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -40,9 +42,24 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <a href="#order" className="btn btn--primary btn--small header__cta">
-          {copy.hero.primaryCta}
-        </a>
+        <button
+          type="button"
+          className="header__cart"
+          aria-label={copy.cart.open(count)}
+          onClick={() => {
+            close();
+            setView(count === 0 && placed ? 'pay' : 'cart');
+          }}
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M5 8h14l1 12H4L5 8Zm4 3V7a3 3 0 0 1 6 0v4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          {count > 0 && (
+            <span className="header__count" aria-hidden="true">
+              {count}
+            </span>
+          )}
+        </button>
         <button
           ref={burgerRef}
           type="button"

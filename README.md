@@ -19,25 +19,22 @@ Everything you'd normally change lives in `src/content/`:
 
 | File | What's in it |
 | --- | --- |
-| `site.ts` | Brand name, tagline, description, URL, contact email, socials, order mode and endpoint, payment note, and the feature flags below |
+| `site.ts` | Brand name, tagline, description, URL, contact email, socials, order endpoint, payment and pick-up notes, and the feature flags below |
 | `designs.ts` | The five characters and the ultra rare teaser: name, theme, colour, face description, tagline, who it's for, `status`, `photo` |
-| `products.ts` | What can be ordered: the blind box (live), plus commented-out pick-your-character, 3-pack pouch and refill options; prices, optional `checkoutUrl` |
+| `products.ts` | The shop: blind box and full set, with prices |
+| `partners.ts` | Partner businesses: name, link, logo, paired character, discount |
 | `faq.ts` | FAQ questions and answers |
-| `copy.ts` | All other page text: hero, sections, comparison table, order form labels, privacy page, safety lines, reviews |
+| `copy.ts` | All other page text: hero, sections, comparison table, shop, cart and checkout text, privacy page, safety lines, reviews |
 | `theme.ts` | Logo colour order and which section gets which accent colour |
 | `types.ts` | Shapes of the above (only touch if you add a new field) |
 
 Every placeholder is marked `TODO(content)`. Run `npm run check:content` to see what's left.
 
-### Making a design orderable
+### Shop numbers
 
-In `designs.ts`, change a design's `status` from `'coming-soon'` to `'ready'`. It then gets an order button in "Meet the fellows", a quantity row in the order form, and appears in the 3-pack design pickers. While a design is coming soon it shows a "Coming soon" chip and can't be ordered. The ultra rare entry (`status: 'ultra-rare'`) is a teaser: it appears in the fellows with a hidden silhouette and can never be ordered. When it's ready to reveal, give it a real name, details and icon, and set its status.
-
-### Blind boxes
-
-Wello is sold in blind boxes: customers choose how many boxes, not which character. The only live product is `blind-box` in `products.ts`; its `designIds` are the characters a box might contain, shown as "Could be any of these" in the order form. The order email lists "N × Blind box".
-
-The order form still supports picking characters (`type: 'ball'`) and the 3-pack pouch (`type: 'pouch-set'`). They're commented out in `products.ts`, so you can bring either back alongside blind boxes later. With a character product live, a design's `status` decides whether it's orderable (`'ready'`) or shows "Coming soon".
+- **Prices:** `priceSGD` in `products.ts`.
+- **Blind-box odds:** `chance` on each character in `designs.ts` (percent). They should add up to 100, including the ultra rare one if it can be in a box.
+- **Partner discounts:** `discountPercent` in `partners.ts`.
 
 ### Character icons
 
@@ -137,7 +134,13 @@ All of these stay hidden until you turn them on. Never publish made-up results o
 
 ## Ordering and payments
 
-v1 has no payments on the site. People choose how many blind boxes they want, add their name, email and an optional note, and tap **Send order**. The order is emailed to you automatically; the customer's address is set as reply-to, so you just hit reply to get back to them. The site itself stores nothing.
+The shop section (`Order.tsx`) lists the products. Clicking one reveals its characters and an **Add to cart** button. The cart (`CartDrawer.tsx`, state in `src/lib/cart.tsx`) has three steps: cart, details, PayNow. The cart and the latest order reference are kept in the visitor's own browser (`localStorage`).
+
+**Place order** emails you the order first, then shows the PayNow step with the amount and a reference such as `WELLO-7KQ2M`. The same reference is in the email subject. The website can't see payments, so check your bank for the amount and reference before handing anything over.
+
+**PayNow QR code:** save it as `src/assets/payment/paynow-qr.png` (or .jpg, .webp, .svg). Until it's there, customers see "PayNow QR code coming soon" and are told you'll email them how to pay.
+
+**Shop photos:** originals are in `src/product-images`. `npm run photos:products` crops them into `src/assets/products` (crops are at the top of `scripts/product-photos.mjs`).
 
 How it works: the form POSTs to `/api/order` (`site.orderEndpoint`). That's a Vercel serverless function in `api/order.ts`. It re-checks the order against `products.ts` so prices can't be tampered with, ignores bots that fill a hidden field, and sends the email through [Resend](https://resend.com) using a plain HTTPS call (no extra packages).
 
@@ -154,9 +157,7 @@ If sending fails (not configured yet, Resend down, or a host without the functio
 
 All order logic is in **`src/lib/orders.ts`** (plus the function in `api/order.ts`).
 
-- **Links only:** set `orderMode: 'checkout-links'` in `site.ts` to hide the order form completely and show only products that have a `checkoutUrl`.
-- **Full checkout later (Shopify, Stripe Checkout):** replace `submitOrder()` in `orders.ts`. Components only call the functions exported from that file.
-- **Refills:** uncomment the refill entries in `products.ts`; they appear in the order form automatically.
+- **Full checkout later (Shopify, Stripe Checkout):** replace `submitOrder()` in `orders.ts`. The rest of the cart can stay as it is.
 
 ## Deploying
 
@@ -208,7 +209,9 @@ Vercel Web Analytics is added once, in `src/mount.tsx`, so it covers every page.
 - [x] `siteUrl`, `contactEmail`, Instagram and TikTok URLs set
 - [x] Order emails working on the live site: changes pushed, `/api/order` shows `"configured": true`
 - [x] Order email delivery: orders go to the Resend login email (`ORDER_EMAIL_TO`) and Gmail auto-forwards them to the shop inbox. Optional later: verify a domain in Resend and set `ORDER_EMAIL_FROM` for better deliverability and one-click replies
-- [x] Blind box prices and payment note confirmed (`products.ts`, `site.ts`)
+- [x] Blind box price confirmed (`products.ts`)
+- [ ] Full set price, blind-box odds and partner discounts confirmed
+- [ ] PayNow QR code added (`src/assets/payment`)
 - [x] Ultra rare wording confirmed (it can come in a blind box; rarity isn't published)
 - [x] Character icons, names, taglines and colours final (`designs.ts`, `src/assets/balls/`)
 - [x] Recyclability claim removed; the site says every part is reusable
@@ -216,5 +219,5 @@ Vercel Web Analytics is added once, in `src/mount.tsx`, so it covers every page.
 - [x] Link preview checked by pasting the URL into WhatsApp or Telegram
 - [x] Proof section and how-it-works video stay hidden until there's real content
 - [x] Privacy page "Last updated" date correct (update it whenever that page changes)
-- [x] `npm run check:content` passes (no `TODO(content)` left)
+- [ ] `npm run check:content` passes (no `TODO(content)` left)
 - [x] `npm run build` passes; spot-checked at 375, 768 and 1280px

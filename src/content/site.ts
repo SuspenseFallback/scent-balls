@@ -14,9 +14,11 @@ export const site: SiteConfig = {
   instagramUrl: 'https://www.instagram.com/wello.officialsg?psln=cDRuanQ5dWtjdDhv', 
   tiktokUrl: 'https://www.tiktok.com/@wello.official.sg?is_from_webapp=1&sender_device=pc', 
   // Orders are emailed to you by api/order.ts. Set ORDER_EMAIL_TO and RESEND_API_KEY in Vercel.
-  orderMode: 'email',
   orderEndpoint: '/api/order',
-  paymentNote: 'Pay by PayNow on collection. Delivery can be discussed via our contact email.',
+  // The QR code goes in src/assets/payment (see the README there).
+  paymentNote: 'Pay by PayNow when you check out. No card needed.',
+  pickupLocation: 'Nexus International School',
+  pickupNote: 'Collect your order at school: Nexus International School. We’ll email you to arrange a time.',
   shellMaterial: 'PETG', // what the shell is printed from; used across the page copy and JSON-LD
   testResult: null, // set { method, result, sampleSize, chart? } once you've tested properly
   showReviews: false,

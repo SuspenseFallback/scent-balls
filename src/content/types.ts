@@ -15,6 +15,8 @@ export interface Design {
   tagline: string;
   whoItsFor: string;
   status: 'ready' | 'coming-soon' | 'ultra-rare';
+  /** Chance of getting it in a blind box, in percent. Shown in the shop; all of them should add up to 100. */
+  chance?: number;
   /** Filename inside src/assets/photos, e.g. "snoozie.jpg". Square images, 1200×1200 recommended. */
   photo?: string;
 }
@@ -25,12 +27,14 @@ export interface Partner {
   url: string;
   /** The character this partner is paired with. */
   designId: DesignId;
+  /** What you get off at this partner if you get their character. */
+  discountPercent: number;
   /** width/height are the file's own pixels; background is the tile colour behind it (default white). */
   logo: { src: string; width: number; height: number; background?: string };
 }
 
-/** blind-box = one random character per box; ball = a chosen character; pouch-set = chosen characters in a pouch. */
-export type ProductType = 'blind-box' | 'ball' | 'pouch-set' | 'refill';
+/** blind-box = one random character per box; full-set = one of every character. */
+export type ProductType = 'blind-box' | 'full-set';
 
 export interface Product {
   id: string;
@@ -38,12 +42,8 @@ export interface Product {
   name: string;
   description: string;
   priceSGD: number;
-  /** Designs this product can be ordered in (for a blind box: the characters it might contain). */
+  /** The characters it contains (full set) or might contain (blind box). */
   designIds: DesignId[];
-  /** Balls per pack (1 for a single ball, 3 for the pouch set). */
-  itemsPerPack: number;
-  /** Paste a Stripe Payment Link (or similar) to show "Buy now" instead of the order form. */
-  checkoutUrl?: string;
 }
 
 export interface TestResult {
@@ -83,11 +83,12 @@ export interface SiteConfig {
   contactEmail: string;
   instagramUrl: string;
   tiktokUrl: string;
-  /** 'email': the order form emails orders via orderEndpoint. 'checkout-links': only "Buy now" links. */
-  orderMode: 'email' | 'checkout-links';
-  /** Where the order form sends orders (the Vercel function in api/order.ts). */
+  /** Where the checkout sends orders (the Vercel function in api/order.ts). */
   orderEndpoint: string;
   paymentNote: string;
+  /** Short place name, used in the order email. */
+  pickupLocation: string;
+  pickupNote: string;
   shellMaterial: string;
   testResult: TestResult | null;
   showReviews: boolean;

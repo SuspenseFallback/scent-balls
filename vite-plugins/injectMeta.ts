@@ -75,7 +75,7 @@ export function injectMeta({ base }: { base: string }): Plugin {
               price: p.priceSGD.toFixed(2),
               priceCurrency: 'SGD',
               availability: 'https://schema.org/PreOrder',
-              url: p.checkoutUrl ?? join(pageUrl, '#order'),
+              url: join(pageUrl, '#order'),
             },
           }));
           const json = JSON.stringify(schema).replace(/</g, '\\u003c');

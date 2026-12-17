@@ -13,6 +13,7 @@
     "brand:assets": "node scripts/brand-assets.mjs",
     "balls:icons": "node scripts/ball-icons.mjs",
     "photos:uses": "node scripts/use-case-photos.mjs",
+    "photos:products": "node scripts/product-photos.mjs",
     "dev:api": "set -a && . ./.env.local && set +a && npx vercel dev"
   },
   "dependencies": {

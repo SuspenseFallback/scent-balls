@@ -65,16 +65,17 @@ export const faq: FaqItem[] = [
     id: 'ordering',
     q: 'How does ordering work?',
     a: [
-      'Choose how many boxes you’d like below and send your order. It comes straight to us by email, and we’ll get back to you about it. Nothing is charged on this site.',
+      'Add a blind box or the full set to your cart, then check out with your name and email. Your order comes straight to us.',
       site.paymentNote,
+      site.pickupNote,
     ],
   },
   {
     id: 'blind-box',
     q: 'Can I choose which character I get?',
     a: [
-      'No: every Wello comes in a blind box, so each one is a surprise: Snoozie, Clem, Mr. Move, Bubbles, Bloom, or, if you’re lucky, the ultra rare one.',
-      'You might get a double. That’s half the fun: swap with a friend.',
+      'Not in a blind box: each one is a surprise. It could be Snoozie, Clem, Mr. Move, Bubbles, Bloom, or, if you’re lucky, the ultra rare one.',
+      'You might get a double. That’s half the fun: swap with a friend. Want one of each? Get the full set.',
     ],
   }
 ];

@@ -1,4 +1,5 @@
 import { About } from '../components/About';
+import { CartDrawer } from '../components/CartDrawer';
 import { Faq } from '../components/Faq';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
@@ -14,10 +15,11 @@ import { StripeBand } from '../components/StripeBand';
 import { UseCases } from '../components/UseCases';
 import { WhyDifferent } from '../components/WhyDifferent';
 import { Crew } from '../components/Crew';
+import { CartProvider } from '../lib/cart';
 
 export function Home() {
   return (
-    <>
+    <CartProvider>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -41,6 +43,7 @@ export function Home() {
       </main>
       <Footer />
       <StickyBar />
-    </>
+      <CartDrawer />
+    </CartProvider>
   );
 }

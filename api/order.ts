@@ -11,7 +11,7 @@
 // (TypeScript and Vite map them back to the .ts files).
 import { products } from '../src/content/products.js';
 import { site } from '../src/content/site.js';
-import { buildOrderText, formatPrice, subtotal, type OrderLine } from '../src/lib/orders.js';
+import { buildOrderText, formatPrice, MAX_QTY, orderTotal, REFERENCE, type OrderLine } from '../src/lib/orders.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const respond = (status: number, body: Record<string, unknown>) =>
@@ -22,6 +22,7 @@ interface Incoming {
   name?: unknown;
   email?: unknown;
   note?: unknown;
+  reference?: unknown;
   website?: unknown; // honeypot: real visitors never fill this in
   items?: unknown;
 }
@@ -50,8 +51,10 @@ export async function POST(request: Request): Promise<Response> {
   const name = typeof body.name === 'string' ? oneLine(body.name).slice(0, 80) : '';
   const email = typeof body.email === 'string' ? body.email.trim().slice(0, 200) : '';
   const note = typeof body.note === 'string' ? body.note.trim().slice(0, 500) : '';
+  const reference = typeof body.reference === 'string' ? body.reference : '';
   if (!name) return respond(400, { ok: false, error: 'name' });
   if (!EMAIL.test(email)) return respond(400, { ok: false, error: 'email' });
+  if (!REFERENCE.test(reference)) return respond(400, { ok: false, error: 'reference' });
 
   // Rebuild the order from our own product data, so prices can't be changed by the browser.
   if (!Array.isArray(body.items) || body.items.length === 0 || body.items.length > 20) {
@@ -61,11 +64,8 @@ export async function POST(request: Request): Promise<Response> {
   for (const raw of body.items as Record<string, unknown>[]) {
     const product = products.find((p) => p.id === raw?.productId);
     const qty = Number(raw?.qty);
-    if (!product || !Number.isInteger(qty) || qty < 1 || qty > 99) return respond(400, { ok: false, error: 'item' });
-    const designIds = Array.isArray(raw.designIds)
-      ? raw.designIds.filter((d): d is string => typeof d === 'string' && product.designIds.includes(d as never)).slice(0, product.itemsPerPack)
-      : [];
-    lines.push({ product, designIds, qty });
+    if (!product || !Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) return respond(400, { ok: false, error: 'item' });
+    lines.push({ product, qty });
   }
 
   const to = process.env.ORDER_EMAIL_TO;
@@ -79,7 +79,7 @@ export async function POST(request: Request): Promise<Response> {
   // address other than your own Resend account's, and that includes reply-to. So reply-to (the
   // customer) is only added once you have your own sender; until then their email is in the text.
   const sender = process.env.ORDER_EMAIL_FROM;
-  const text = `${buildOrderText(lines, { name, email, note })}\n\n${
+  const text = `${buildOrderText(lines, { name, email, note }, reference)}\n\n${
     sender ? `Reply to this email to reach ${name}.` : `Reply to ${name} at ${email}.`
   }`;
   const res = await fetch('https://api.resend.com/emails', {
@@ -89,7 +89,7 @@ export async function POST(request: Request): Promise<Response> {
       from: sender || `${site.brandName} orders <onboarding@resend.dev>`,
       to: to.split(',').map((s) => s.trim()).filter(Boolean),
       ...(sender ? { reply_to: email } : {}),
-      subject: `New order from ${name} (${formatPrice(subtotal(lines))})`,
+      subject: `New order ${reference} from ${name} (${formatPrice(orderTotal(lines))})`,
       text,
     }),
   });
