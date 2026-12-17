@@ -14,6 +14,7 @@ export const copy = {
   nav: [
     { href: '#how', label: 'How it works' },
     { href: '#fellows', label: 'The fellows' },
+    { href: '#about', label: 'About us' },
     { href: '#faq', label: 'FAQ' },
     { href: '#order', label: 'Order' },
   ],
@@ -136,6 +137,14 @@ export const copy = {
     btsTitle: 'Behind the scenes',
     btsPhoto: undefined as string | undefined,
     btsCaption: 'Printing a batch.', // only shown if site.showBehindTheScenes is turned on
+  },
+  about: {
+    eyebrow: 'About us',
+    title: 'What we’re here for.',
+    statements: [
+      { title: 'Our mission', body: 'Great scents, healthier habits and a lasting impact on the community.' },
+      { title: 'Our vision', body: 'To build a healthier, happier and more sustainable world, one small positive change at a time.' },
+    ],
   },
   faq: { eyebrow: 'FAQ', title: 'Questions, answered.' },
   order: {

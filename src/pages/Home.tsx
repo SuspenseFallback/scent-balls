@@ -1,3 +1,4 @@
+import { About } from '../components/About';
 import { Faq } from '../components/Faq';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
@@ -33,6 +34,7 @@ export function Home() {
         <UseCases />
         <MadeBetter />
         <Proof />
+        <About />
         <StripeBand />
         <Faq />
         <Order />
