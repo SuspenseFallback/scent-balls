@@ -21,7 +21,7 @@ export const partners: Partner[] = [
     logo: { src: prepempire, width: 384, height: 172, background: '#1b1d1f' }, // white logo: needs a dark tile
   },
   {
-    name: 'W5',
+    name: 'W5 Recovery Club',
     url: 'https://www.instagram.com/w5recoveryclub/', // their website was down (Dec 2026)
     designId: 'mr-move',
     logo: { src: w5, width: 92, height: 92 },
