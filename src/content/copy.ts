@@ -159,7 +159,7 @@ export const copy = {
     showSet: 'See what’s included',
     hide: 'Hide',
     blindTitle: 'Who’s in the box?',
-    blindBody: 'One of these five, picked at random.',
+    blindBody: 'One of these, picked at random.',
     setTitle: 'All five, together.',
     setBody: 'One of each character.',
     chance: (percent: number) => `${percent}% chance`,

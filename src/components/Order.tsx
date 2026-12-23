@@ -45,6 +45,8 @@ function Character({ design, blind }: { design: Design; blind: boolean }) {
                     {partner.name}
                   </a>
                 </>
+              ) : design.status === 'ultra-rare' ? (
+                design.tagline
               ) : (
                 s.partnerSoon
               )}

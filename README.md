@@ -33,7 +33,7 @@ Every placeholder is marked `TODO(content)`. Run `npm run check:content` to see 
 ### Shop numbers
 
 - **Prices:** `priceSGD` in `products.ts`.
-- **Blind-box odds:** `chance` on each character in `designs.ts` (percent). They should add up to 100, including the ultra rare one if it can be in a box.
+- **Blind-box odds:** `chance` on each character in `designs.ts` (percent). They should add up to 100, including the ultra rare one.
 - **Partner discounts:** `discountPercent` in `partners.ts`.
 
 ### Character icons
@@ -210,9 +210,10 @@ Vercel Web Analytics is added once, in `src/mount.tsx`, so it covers every page.
 - [x] Order emails working on the live site: changes pushed, `/api/order` shows `"configured": true`
 - [x] Order email delivery: orders go to the Resend login email (`ORDER_EMAIL_TO`) and Gmail auto-forwards them to the shop inbox. Optional later: verify a domain in Resend and set `ORDER_EMAIL_FROM` for better deliverability and one-click replies
 - [x] Blind box price confirmed (`products.ts`)
-- [ ] Full set price, blind-box odds and partner discounts confirmed
-- [ ] PayNow QR code added (`src/assets/payment`)
-- [x] Ultra rare wording confirmed (it can come in a blind box; rarity isn't published)
+- [x] Full set price and blind-box odds confirmed
+- [ ] Partner discounts confirmed (`partners.ts`)
+- [x] PayNow QR code added (`src/assets/payment`)
+- [x] Ultra rare wording confirmed (it can come in a blind box; its 2% chance is shown in the shop)
 - [x] Character icons, names, taglines and colours final (`designs.ts`, `src/assets/balls/`)
 - [x] Recyclability claim removed; the site says every part is reusable
 - [x] "Where it goes" photos (mock-ups, kept for now)

@@ -11,14 +11,14 @@ export const products: Product[] = [
     name: 'Blind box',
     description: 'One sealed box with a surprise Wello character inside. Every ball has activated carbon and natural lava stone.',
     priceSGD: 7,
-    designIds: allDesigns,
+    designIds: [...allDesigns, 'ultra-rare'],
   },
   {
     id: 'full-set',
     type: 'full-set',
     name: 'Full set',
     description: 'All five Wello characters, no surprises and no doubles. Every ball has activated carbon and natural lava stone.',
-    priceSGD: 35, // TODO(content): confirm the full set price (35 = five boxes at S$7)
+    priceSGD: 35,
     designIds: allDesigns,
   },
 ];
